@@ -12,3 +12,12 @@ printf 'BOT_TOKEN=%s\nSHEET_URL=%s\nSHEET_SECRET=%s\n' "$TOKEN" "$URL" "$SECRET"
 chmod 600 .env
 echo "Сохранено в bot/.env. Проверка токена…"
 curl -s "https://api.telegram.org/bot${TOKEN}/getMe" | python3 -c 'import sys,json; r=json.load(sys.stdin); print("OK: @"+r["result"]["username"] if r.get("ok") else "ОШИБКА токена: "+str(r))'
+
+# Устанавливаем и запускаем службу бота (пользовательская systemd, перезапуск при сбое)
+mkdir -p "$HOME/.config/systemd/user"
+cp iloyou-bot.service "$HOME/.config/systemd/user/iloyou-bot.service"
+systemctl --user daemon-reload
+systemctl --user enable iloyou-bot >/dev/null 2>&1
+systemctl --user restart iloyou-bot
+sleep 2
+systemctl --user is-active iloyou-bot && echo "Бот запущен. Напишите ему e-mail в Telegram: https://t.me/iloyou007_bot"

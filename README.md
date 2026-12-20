@@ -51,8 +51,8 @@ Google Apps Script (`apps_script/Code.gs`), привязанный к табли
 ```
 sheets.new → Расширения → Apps Script → вставить apps_script/Code.gs → запустить setup()
 → Развернуть как веб-приложение (от моего имени, доступ: все)
-bot/set_secrets.sh                      # токен, адрес /exec и SECRET вводятся скрыто
-cp bot/iloyou-bot.service ~/.config/systemd/user/ && systemctl --user enable --now iloyou-bot
+bot/set_secrets.sh                      # токен, адрес /exec и SECRET вводятся скрыто; запускает службу
+# set_secrets.sh сам ставит и запускает службу iloyou-bot (systemd --user)
 ```
 
 ## Стек и проверки
