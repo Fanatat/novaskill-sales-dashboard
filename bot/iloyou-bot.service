@@ -1,0 +1,13 @@
+[Unit]
+Description=Telegram-бот @iloyou007_bot: e-mail из чата в Google Таблицу
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/vps_home_1/projects/reports/career/test6/novaskill-sales-dashboard/bot
+ExecStart=/usr/bin/python3 /home/vps_home_1/projects/reports/career/test6/novaskill-sales-dashboard/bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
