@@ -1,0 +1,21 @@
+{
+  "name": "novaskill-sales-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Интерактивный отчёт: стоит ли NovaSkill переходить от аутсорса к собственному отделу продаж и какой штат нужен",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

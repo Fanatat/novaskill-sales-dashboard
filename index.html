@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="NovaSkill: стоит ли переходить от аутсорса к собственному отделу продаж и какой штат нужен. Интерактивный отчёт." />
+    <title>NovaSkill · Свой отдел продаж или аутсорс</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123b3a'/%3E%3Cpath d='M8 22V10l16 12V10' stroke='%23ff7a45' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top__in">
+        <span class="brand">NovaSkill<span class="brand__sub"> · отдел продаж</span></span>
+        <div class="seg" role="group" aria-label="Период" id="period-switch"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Решение -->
+      <section class="hero" id="hero">
+        <div class="wrap">
+          <p class="eyebrow">Решение для коммерческого директора</p>
+          <h1>Переходить на свой отдел — <span class="hl">да</span>. Проблема не в числе людей, а в скорости вечером.</h1>
+          <div class="hero__stats" id="hero-stats"></div>
+          <div class="hero__cta">
+            <button class="btn btn--primary" id="show-reco" type="button">Показать рекомендацию</button>
+            <a class="btn btn--ghost" href="#staff">Сразу к расчёту штата</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Динамика -->
+      <section class="block" id="dynamics">
+        <div class="wrap">
+          <h2>Поток растёт на 38 % в месяц</h2>
+          <p class="lead" id="dyn-lead"></p>
+          <div class="kpis" id="kpis"></div>
+          <div class="chart" id="chart" aria-label="Динамика потока по месяцам"></div>
+          <p class="note" id="launch-note"></p>
+        </div>
+      </section>
+
+      <!-- 3. Когда и как быстро -->
+      <section class="block block--alt" id="timing">
+        <div class="wrap">
+          <h2>Поток приходит вечером, а отвечают утром</h2>
+          <div id="timing-body"></div>
+        </div>
+      </section>
+
+      <!-- 4. Воронка -->
+      <section class="block" id="funnel">
+        <div class="wrap">
+          <h2>Горячая заявка оплачивает в 6 раз чаще тёплого контакта</h2>
+          <div class="seg seg--wide" role="group" aria-label="Тип воронки" id="funnel-switch"></div>
+          <div id="funnel-body"></div>
+        </div>
+      </section>
+
+      <!-- 5. Штат -->
+      <section class="block block--alt" id="staff">
+        <div class="wrap">
+          <h2>Сколько людей нужно</h2>
+          <div id="staff-body"></div>
+        </div>
+      </section>
+
+      <!-- 6. План -->
+      <section class="block" id="plan">
+        <div class="wrap">
+          <h2>Как переходить, чтобы не потерять заявки</h2>
+          <div id="plan-body"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">Все цифры условные, взяты из тестового задания. Рост потока считается к предыдущему месяцу.
+        Допущение автора: запас на отпуска, болезни и пики — 20 %.</div>
+    </footer>
+
+    <dialog id="reco" aria-labelledby="reco-title"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
