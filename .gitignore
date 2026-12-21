@@ -5,3 +5,4 @@ dist
 bot/.env
 bot/__pycache__
 .shots
+bot/.offset
