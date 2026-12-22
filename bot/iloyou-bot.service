@@ -4,8 +4,8 @@ After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/vps_home_1/projects/reports/career/test6/novaskill-sales-dashboard/bot
-ExecStart=/usr/bin/python3 /home/vps_home_1/projects/reports/career/test6/novaskill-sales-dashboard/bot/bot.py
+WorkingDirectory=@BOT_DIR@
+ExecStart=/usr/bin/python3 @BOT_DIR@/bot.py
 Restart=always
 RestartSec=5
 

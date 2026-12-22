@@ -15,7 +15,7 @@ curl -s "https://api.telegram.org/bot${TOKEN}/getMe" | python3 -c 'import sys,js
 
 # Устанавливаем и запускаем службу бота (пользовательская systemd, перезапуск при сбое)
 mkdir -p "$HOME/.config/systemd/user"
-cp iloyou-bot.service "$HOME/.config/systemd/user/iloyou-bot.service"
+sed "s|@BOT_DIR@|$PWD|g" iloyou-bot.service > "$HOME/.config/systemd/user/iloyou-bot.service"
 systemctl --user daemon-reload
 systemctl --user enable iloyou-bot >/dev/null 2>&1
 systemctl --user restart iloyou-bot
