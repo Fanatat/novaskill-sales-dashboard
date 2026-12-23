@@ -22,7 +22,6 @@ var TASK1_ROWS = [
     'Переходить на собственный отдел стоит, но поэтапно. У подрядчика людей хватает (9,2 в смене при потребности 7), ' +
     'зато первый ответ приходит через 8 ч 40 мин, а 64 % потока приходит вечером. Нужно 10 человек при графике 5/2 ' +
     '(12 с запасом), смены сдвинуть на вечер, ответ на горячую заявку — за 15 минут; подрядчика оставить на 2 дня запусков.'],
-  ['Фактическое время работы', 'ЗАПОЛНИТЬ'],
   ['AI-инструменты', 'Claude Code (Claude Opus 5.5 / Sonnet 5.5): план, код, тесты. Vite + TypeScript, Vitest, Playwright, GitHub Pages.'],
 ];
 
@@ -71,7 +70,7 @@ function doPost(e) {
     try {
       var sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_TASK2);
       var when = Utilities.formatDate(new Date(), 'Europe/Moscow', 'yyyy-MM-dd HH:mm:ss');
-      sheet.appendRow([when, email, String(data.from || '')]);
+      sheet.appendRow([when, asText(email), asText(data.from)]);
     } finally {
       lock.releaseLock();
     }
@@ -79,6 +78,12 @@ function doPost(e) {
   } catch (err) {
     return out({ ok: false, error: String(err) });
   }
+}
+
+/** Имя вида «=IMPORTXML(…)» таблица приняла бы за формулу: апостроф оставляет его текстом. */
+function asText(value) {
+  var text = String(value || '');
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
 }
 
 /** Проверка из браузера: открыть адрес /exec — должно ответить «работает». */
